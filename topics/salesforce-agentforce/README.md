@@ -57,6 +57,50 @@ PC とスマホ:
 | 期限 | なし(Developer Edition。長く使わないと停止される) |
 | 認証 | Mac の CLI から `sf org auth show-sfdx-auth-url` で書き出し、WSL で `sf org login sfdx-url` で取り込んだ(2026-11-20) |
 
+## デモのエージェント Support Ops Assistant(A の org。2026-12-07)
+
+架空の設備保守会社「あおぞらファシリティ」の社内サポート担当を助ける**従業員エージェント**を、新しいビルダーの記述言語 Agent Script で、CLI だけで作った。
+
+| 部品 | 置き場 | 中身 |
+|---|---|---|
+| 仕様 | `specs/supportOpsAssistant.yaml` | `sf agent generate agent-spec --type internal` が作った下書き |
+| Agent Script | `force-app/main/default/aiAuthoringBundles/Support_Ops_Assistant/` | ルーター+サブエージェント4つ(ケース照会・次の一手・ToDo 作成・範囲外) |
+| アクション(Apex) | `force-app/main/default/classes/SupportOps*.cls` | 取引先名→未解決のケース一覧 / ケース番号→フォローアップの ToDo。試験 `SupportOpsActionsTest`(4件合格) |
+| 権限セット | `force-app/main/default/permissionsets/Support_Ops_Assistant_Access` | `agentAccesses` でエージェントを見せる+Apex の実行権 |
+| デモデータ | `data/` | 架空の取引先3件・ケース7件。`sf data import tree -o trailhead -p data/Account-Case-plan.json` |
+| 公開後の定義 | `force-app/main/default/aiAgents/`・`aiAgentDefinitionVersions/` | publish が org から取り直したもの(手で直さない) |
+
+作り直す手順(この順):
+
+```bash
+sf project deploy start -o trailhead -d force-app/main/default/classes --test-level RunSpecifiedTests --tests SupportOpsActionsTest
+sf data import tree -o trailhead -p data/Account-Case-plan.json
+sf agent validate authoring-bundle -o trailhead --api-name Support_Ops_Assistant
+sf agent publish authoring-bundle -o trailhead --api-name Support_Ops_Assistant
+sf project deploy start -o trailhead -d force-app/main/default/permissionsets   # エージェントを公開してから(先だと「no Bot named」で落ちる)
+sf org assign permset -o trailhead -n Support_Ops_Assistant_Access
+sf agent activate -o trailhead --api-name Support_Ops_Assistant --version <番号>  # --version を付けないと対話の選択で止まる
+sf agent preview start -o trailhead -n Support_Ops_Assistant --json   # 以後 preview send -u "..." --session-id ... / preview end
+```
+
+確かめた会話(実データ・実アクション):
+
+1. 「港南ビルの未解決のケースを教えて」→ Apex を呼んで2件
+2. 「次に何をすべき?」→ ケースごとの次の一手(部品の入荷確認・臨時点検の方針決め)
+3. 「空調のケースに、明日までに部品の入荷日を確認するToDoを作って」→ 確認を返す →「はい」で ToDo を作成(org に1件できたのを SOQL で確かめた)
+4. 「天気を教えて」→ 範囲外として断る
+
+詰まったところ:
+
+- **従業員エージェントは `agent_type: "AgentforceEmployeeAgent"`**。`default_agent_user`・MessagingSession の変数・`@utils.escalate` を入れると公開が「unknown error」で落ちる(Salesforce 公式の skill の記述。`generate authoring-bundle` の雛形はサービスエージェント用の変数を入れてくるので消した)
+- アクションの出力の数値は `number` でなく `object` +`complex_data_type_name: "lightning__integerType"`(publish のエラーが直し方を教える)
+- 1版目は「2件あります。以下に要約します。」で一覧を出さずに終わった。指示に「同じ応答で一覧まで書く」を足し、件数の出力を `is_displayable: False` にした2版目で一覧が出た
+- 公開し直すたびに版が増え、有効化は版を選び直す(`sf agent deactivate` → publish → `activate --version`)
+
+参考: Salesforce が Claude Code など向けに公式の skill を配っている(https://github.com/forcedotcom/sf-skills 。269個。Agent Script は `agentforce-generate`、試験は `agentforce-test`)。今回は 2026-12-07 に clone して `references/agent-script-core-language.md`・`agent-access-guide.md` を読んで書いた。CLI 同梱の例 `@salesforce/templates/lib/templates/project/agent/md/aab/Local_Info_Agent.agent` も Apex・Flow・プロンプトテンプレートの3種のアクションの書き方の見本になる。
+
+未確認: このエージェントの推論にどのモデルが使われているか(Agent Script でサブエージェントごとに Claude を選ぶ書き方は、公式の skill にも載っていなかった)。
+
 ## B の org で何が使えるか(2026-11-20 に確かめた)
 
 確かめ方: `sf org list metadata-types`・`sf org list metadata -m Settings`・権限セットライセンスの SOQL、Setup の画面(クイック検索)。

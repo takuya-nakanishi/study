@@ -1,0 +1,9 @@
+{ "records": [
+  { "attributes": { "type": "Case", "referenceId": "C1" }, "AccountId": "@AccMinato", "Subject": "12階の空調が冷えない", "Status": "Working", "Priority": "High", "Origin": "Phone", "Description": "テナントから12階東側の空調が冷えないと連絡。室外機の圧力異常の可能性。部品(膨張弁)の取り寄せ待ち。" },
+  { "attributes": { "type": "Case", "referenceId": "C2" }, "AccountId": "@AccMinato", "Subject": "エレベーター2号機の異音", "Status": "New", "Priority": "Medium", "Origin": "Web", "Description": "2号機が上昇時にきしむ音。運行は可能。次回の定期点検で見るか、臨時で出動するか未定。" },
+  { "attributes": { "type": "Case", "referenceId": "C3" }, "AccountId": "@AccMinato", "Subject": "非常照明のバッテリー交換", "Status": "Closed", "Priority": "Low", "Origin": "Email", "Description": "交換済み。" },
+  { "attributes": { "type": "Case", "referenceId": "C4" }, "AccountId": "@AccSakura", "Subject": "手術棟の受変電設備の警報", "Status": "Escalated", "Priority": "High", "Origin": "Phone", "Description": "夜間に受変電設備の温度警報が2回。病院のため停電を伴う点検は日程調整が必要。施設課長は年内の対応を希望。" },
+  { "attributes": { "type": "Case", "referenceId": "C5" }, "AccountId": "@AccSakura", "Subject": "保守契約の更新見積もりの依頼", "Status": "New", "Priority": "Medium", "Origin": "Email", "Description": "来年4月更新の保守契約について、点検回数を年4回から6回に増やした場合の見積もりがほしい。" },
+  { "attributes": { "type": "Case", "referenceId": "C6" }, "AccountId": "@AccKita", "Subject": "倉庫のシャッターが途中で止まる", "Status": "Working", "Priority": "High", "Origin": "Phone", "Description": "3番ゲートの電動シャッターが半分で停止。出荷に影響。仮復旧済みだがモーター交換が必要。" },
+  { "attributes": { "type": "Case", "referenceId": "C7" }, "AccountId": "@AccKita", "Subject": "照明のLED化の相談", "Status": "New", "Priority": "Low", "Origin": "Web", "Description": "倉庫全体の水銀灯をLEDへ替えたい。補助金の対象になるか知りたい。" }
+] }

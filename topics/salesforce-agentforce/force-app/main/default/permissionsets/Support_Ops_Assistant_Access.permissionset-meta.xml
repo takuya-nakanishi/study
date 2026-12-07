@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <agentAccesses>
+        <agentName>Support_Ops_Assistant</agentName>
+        <enabled>true</enabled>
+    </agentAccesses>
+    <classAccesses>
+        <apexClass>SupportOpsGetOpenCases</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>SupportOpsCreateFollowUpTask</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description>デモ用の社内エージェント Support Ops Assistant を使う権限</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Support Ops Assistant Access</label>
+</PermissionSet>

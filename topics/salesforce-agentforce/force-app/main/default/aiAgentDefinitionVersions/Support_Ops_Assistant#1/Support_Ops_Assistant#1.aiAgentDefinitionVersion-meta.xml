@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AiAgentDefinitionVersion xmlns="http://soap.sforce.com/2006/04/metadata">
+    <articleAnswersGPTEnabled>false</articleAnswersGPTEnabled>
+    <billingMode>ActionBased</billingMode>
+    <citationsEnabled>false</citationsEnabled>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>The agent instructions</description>
+        <developerName>AgentScriptInternal_agent_instructions</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Agent Instructions</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Boolean</dataType>
+        <description>Runtime condition evaluation for if statements</description>
+        <developerName>AgentScriptInternal_condition_1</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Runtime Condition 1</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>The next topic to be visited</description>
+        <developerName>AgentScriptInternal_next_topic</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Next Topic</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>The account name the user is asking about</description>
+        <developerName>account_name</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Account Name</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Unresolved cases returned by the last lookup, one per line</description>
+        <developerName>cases_text</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Cases Text</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <copilotPrimaryLanguage>en_US</copilotPrimaryLanguage>
+    <genAiPlannerName>Support_Ops_Assistant_v1</genAiPlannerName>
+    <isScriptCompatibleAgent>true</isScriptCompatibleAgent>
+    <knowledgeActionEnabled>false</knowledgeActionEnabled>
+    <knowledgeFallbackEnabled>false</knowledgeFallbackEnabled>
+    <planner>
+        <fullName>Support_Ops_Assistant_v1</fullName>
+        <agentGraphRef>20Zbm00000DD91C</agentGraphRef>
+        <description>社内のカスタマーサポート担当者を助けるアシスタント。取引先の未解決のケースを調べ、要約と次の一手を示し、フォローアップの ToDo を作る(デモ・架空データ)。</description>
+        <localTopicLinks>
+            <genAiPluginName>agent_router</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>case_lookup</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>follow_up_task</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>next_actions</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>off_topic</genAiPluginName>
+        </localTopicLinks>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Route the user to the right subagent</description>
+            <genAiPluginInstructions>
+                <description>You are an internal assistant for the customer support team of Aozora Facility (a fictional building-maintenance company: HVAC, electrical, elevators). Always answer in Japanese, concisely, using only data returned by actions. Never invent case numbers or facts.</description>
+                <developerName>instruction0_179bm000005bCli</developerName>
+                <language>ja</language>
+                <masterLabel>instruction0_179bm000005bCli</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>ja</language>
+            <localDeveloperName>agent_router</localDeveloperName>
+            <masterLabel>Agent Router</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Look up and summarize unresolved cases for an account the user names.</description>
+            <genAiPluginInstructions>
+                <description>You are an internal assistant for the customer support team of Aozora Facility (a fictional building-maintenance company: HVAC, electrical, elevators). Always answer in Japanese, concisely, using only data returned by actions. Never invent case numbers or facts.</description>
+                <developerName>instruction0_179bm000005bClk</developerName>
+                <language>ja</language>
+                <masterLabel>instruction0_179bm000005bClk</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>ja</language>
+            <localActionLinks>
+                <functionName>get_open_cases</functionName>
+            </localActionLinks>
+            <localActions>
+                <description>Returns unresolved cases for the given account name.</description>
+                <invocationTarget>SupportOpsGetOpenCases</invocationTarget>
+                <invocationTargetType>apex</invocationTargetType>
+                <isConfirmationRequired>false</isConfirmationRequired>
+                <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+                <localDeveloperName>get_open_cases</localDeveloperName>
+                <masterLabel>Get Open Cases</masterLabel>
+                <progressIndicatorMessage>ケースを調べています...</progressIndicatorMessage>
+            </localActions>
+            <localDeveloperName>case_lookup</localDeveloperName>
+            <masterLabel>Case Lookup</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Create a follow-up task (ToDo) linked to a case.</description>
+            <genAiPluginInstructions>
+                <description>You are an internal assistant for the customer support team of Aozora Facility (a fictional building-maintenance company: HVAC, electrical, elevators). Always answer in Japanese, concisely, using only data returned by actions. Never invent case numbers or facts.</description>
+                <developerName>instruction0_179bm000005bClh</developerName>
+                <language>ja</language>
+                <masterLabel>instruction0_179bm000005bClh</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>ja</language>
+            <localActionLinks>
+                <functionName>create_follow_up_task</functionName>
+            </localActionLinks>
+            <localActions>
+                <description>Creates a follow-up Task related to the case, assigned to the current user.</description>
+                <invocationTarget>SupportOpsCreateFollowUpTask</invocationTarget>
+                <invocationTargetType>apex</invocationTargetType>
+                <isConfirmationRequired>false</isConfirmationRequired>
+                <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+                <localDeveloperName>create_follow_up_task</localDeveloperName>
+                <masterLabel>Create Follow-up Task</masterLabel>
+                <progressIndicatorMessage>ToDo を作成しています...</progressIndicatorMessage>
+            </localActions>
+            <localDeveloperName>follow_up_task</localDeveloperName>
+            <masterLabel>Follow-up Task</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Recommend next actions and priorities for the unresolved cases already looked up.</description>
+            <genAiPluginInstructions>
+                <description>You are an internal assistant for the customer support team of Aozora Facility (a fictional building-maintenance company: HVAC, electrical, elevators). Always answer in Japanese, concisely, using only data returned by actions. Never invent case numbers or facts.</description>
+                <developerName>instruction0_179bm000005bClj</developerName>
+                <language>ja</language>
+                <masterLabel>instruction0_179bm000005bClj</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>ja</language>
+            <localDeveloperName>next_actions</localDeveloperName>
+            <masterLabel>Next Actions</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Redirect conversation when the request is not about support cases or follow-up tasks</description>
+            <genAiPluginInstructions>
+                <description>You are an internal assistant for the customer support team of Aozora Facility (a fictional building-maintenance company: HVAC, electrical, elevators). Always answer in Japanese, concisely, using only data returned by actions. Never invent case numbers or facts.</description>
+                <developerName>instruction0_179bm000005bCll</developerName>
+                <language>ja</language>
+                <masterLabel>instruction0_179bm000005bCll</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>ja</language>
+            <localDeveloperName>off_topic</localDeveloperName>
+            <masterLabel>Off Topic</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <masterLabel>Support Ops Assistant</masterLabel>
+        <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+    </planner>
+    <smallTalkEnabled>false</smallTalkEnabled>
+    <staticPromptsEnabled>false</staticPromptsEnabled>
+    <status>Inactive</status>
+    <stopRecPrompts>false</stopRecPrompts>
+    <surfacesEnabled>false</surfacesEnabled>
+    <toneType>Casual</toneType>
+    <version>1</version>
+    <welcomeMessage>サポート運用アシスタントです。取引先名を伝えていただければ、未解決のケースの要約・次の一手・フォローアップの ToDo 作成をお手伝いします。</welcomeMessage>
+</AiAgentDefinitionVersion>

@@ -1,0 +1,5 @@
+{ "records": [
+  { "attributes": { "type": "Account", "referenceId": "AccMinato" }, "Name": "港南ビルマネジメント(架空)", "Industry": "Real Estate", "Phone": "03-0000-1001" },
+  { "attributes": { "type": "Account", "referenceId": "AccSakura" }, "Name": "さくら総合病院(架空)", "Industry": "Healthcare", "Phone": "03-0000-1002" },
+  { "attributes": { "type": "Account", "referenceId": "AccKita" }, "Name": "北辰ロジスティクス(架空)", "Industry": "Transportation", "Phone": "03-0000-1003" }
+] }
