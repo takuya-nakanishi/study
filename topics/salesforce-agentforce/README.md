@@ -2,6 +2,8 @@
 
 Agentforce・Agentforce Vibes・Salesforce の Hosted MCP・Salesforce in Claude(通称 claudeforce)を、Developer Edition の org で試す。
 
+勉強の単元(キーワードの整理・進める順・単元ごとの済み/次)は [学習単元.md](学習単元.md)。
+
 ## 使う org
 
 **主に使うのは新しい org(A)。**古い org(B)は Agentforce が無いので、Hosted MCP の確かめにだけ使った。
