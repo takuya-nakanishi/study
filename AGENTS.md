@@ -80,8 +80,6 @@ scripts/    リポジトリの道具(scripts/wiki/ は Wiki の道具。agent-ba
 - 実在の人・取引先・家計・案件の事実(上の「デモデータとテストアカウント」)
 - 有料の教材・書籍・試験問題の本文の写し(要点と自分の言葉でのまとめだけを書く)
 
-**Wiki の中身を外へ出してよい経路は、相互レビュー(`cross-review`。レビュー者は本人が名指しで決め、中身はその送り先へ渡る: Antigravity なら Google、Grok Build なら xAI、Claude Code なら Anthropic、休止中の Codex なら OpenAI。渡るのは追跡下のファイル)だけ。**渡すのは、送り先で学習に使わせない設定になっているときだけ(Antigravity はアカウントの「Enable Telemetry」が off、Grok Build はコードのデータの学習の opt out。Grok Build は `cross-review` のスクリプトが送る前に確かめる)。
-
 ### コミット
 
 Wiki を書き換えたら `node scripts/wiki/lint.mjs` をエラー 0 にしてからコミットする。
